@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Initializing...</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-grid"></div>
+    <div class="bg-gradient"></div>
+    <div class="particles" id="particles"></div>
+
+    <!-- Neural Network Canvas -->
+    <canvas id="neural-canvas"></canvas>
+
+    <!-- Floating Orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Left Panel -->
+        <div class="left-panel">
+            <!-- Central HUD System -->
+            <div class="hud-container">
+                <div class="hud-ring hud-ring-outer">
+                    <svg viewBox="0 0 400 400">
+                        <circle cx="200" cy="200" r="190" class="ring-track"/>
+                        <circle cx="200" cy="200" r="190" class="ring-progress" id="ring-outer"/>
+                        <circle cx="200" cy="200" r="180" class="ring-inner-track"/>
+                    </svg>
+                </div>
+                <div class="hud-ring hud-ring-middle">
+                    <svg viewBox="0 0 400 400">
+                        <circle cx="200" cy="200" r="150" class="ring-dashed"/>
+                        <g class="data-points">
+                            <circle cx="200" cy="50" r="4" class="data-point"/>
+                            <circle cx="330" cy="130" r="4" class="data-point"/>
+                            <circle cx="350" cy="200" r="4" class="data-point"/>
+                            <circle cx="330" cy="270" r="4" class="data-point"/>
+                            <circle cx="200" cy="350" r="4" class="data-point"/>
+                            <circle cx="70" cy="270" r="4" class="data-point"/>
+                            <circle cx="50" cy="200" r="4" class="data-point"/>
+                            <circle cx="70" cy="130" r="4" class="data-point"/>
+                        </g>
+                    </svg>
+                </div>
+                <div class="hud-hexagon">
+                    <svg viewBox="0 0 200 200">
+                        <polygon points="100,10 180,55 180,145 100,190 20,145 20,55" class="hex-outline"/>
+                        <polygon points="100,30 160,65 160,135 100,170 40,135 40,65" class="hex-inner"/>
+                    </svg>
+                </div>
+                <div class="hud-core">
+                    <div class="core-pulse"></div>
+                    <div class="core-center">
+                        <span class="core-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                                <path d="M2 17l10 5 10-5"/>
+                                <path d="M2 12l10 5 10-5"/>
+                            </svg>
+                        </span>
+                    </div>
+                </div>
+                <div class="hud-scanner"></div>
+            </div>
+
+            <!-- Main Title -->
+            <h1 class="main-title">
+                <span class="title-line">SOMETHING</span>
+                <span class="title-line accent">POWERFUL</span>
+                <span class="title-line">IS LOADING</span>
+            </h1>
+
+            <p class="tagline">
+                <span class="tagline-word">Your</span>
+                <span class="tagline-word">unfair</span>
+                <span class="tagline-word">advantage</span>
+                <span class="tagline-word">is</span>
+                <span class="tagline-word highlight">coming</span>
+            </p>
+        </div>
+
+        <!-- Right Panel -->
+        <div class="right-panel">
+            <!-- System Status Display -->
+            <div class="system-status">
+                <div class="status-header">
+                    <span class="status-dot"></span>
+                    <span class="status-text">SYSTEM STATUS</span>
+                    <span class="status-id">SYS.IX-7742</span>
+                </div>
+                <div class="terminal-output" id="terminal">
+                    <div class="terminal-line" data-delay="0">
+                        <span class="terminal-prompt">></span>
+                        <span class="terminal-text">Initializing core systems...</span>
+                        <span class="terminal-status success">DONE</span>
+                    </div>
+                    <div class="terminal-line" data-delay="600">
+                        <span class="terminal-prompt">></span>
+                        <span class="terminal-text">Loading neural processors...</span>
+                        <span class="terminal-status success">DONE</span>
+                    </div>
+                    <div class="terminal-line" data-delay="1200">
+                        <span class="terminal-prompt">></span>
+                        <span class="terminal-text">Establishing data connections...</span>
+                        <span class="terminal-status success">DONE</span>
+                    </div>
+                    <div class="terminal-line" data-delay="1800">
+                        <span class="terminal-prompt">></span>
+                        <span class="terminal-text">Syncing analytics modules...</span>
+                        <span class="terminal-status success">DONE</span>
+                    </div>
+                    <div class="terminal-line" data-delay="2400">
+                        <span class="terminal-prompt">></span>
+                        <span class="terminal-text">Calibrating intelligence matrix...</span>
+                        <span class="terminal-status pending">IN PROGRESS</span>
+                    </div>
+                    <div class="terminal-line" data-delay="3000">
+                        <span class="terminal-prompt">></span>
+                        <span class="terminal-text">Preparing launch sequence...</span>
+                        <span class="terminal-status waiting">STANDBY</span>
+                    </div>
+                </div>
+
+                <!-- Stats Row -->
+                <div class="stats-row">
+                    <div class="stat-box">
+                        <span class="stat-number" id="stat-nodes">0</span>
+                        <span class="stat-label">NODES</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-number" id="stat-data">0</span>
+                        <span class="stat-label">TB DATA</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-number">99.9%</span>
+                        <span class="stat-label">UPTIME</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-number blink">LIVE</span>
+                        <span class="stat-label">STATUS</span>
+                    </div>
+                </div>
+
+                <div class="progress-grid">
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span class="progress-name">CORE ENGINE</span>
+                            <span class="progress-value" id="progress-1">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="fill-1"></div>
+                        </div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span class="progress-name">DATA SYNC</span>
+                            <span class="progress-value" id="progress-2">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill secondary" id="fill-2"></div>
+                        </div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span class="progress-name">AI MODULES</span>
+                            <span class="progress-value" id="progress-3">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill accent" id="fill-3"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="progress-item full-width">
+                    <div class="progress-header">
+                        <span class="progress-name">OVERALL SYSTEM INITIALIZATION</span>
+                        <span class="progress-value" id="progress-main">0%</span>
+                    </div>
+                    <div class="progress-bar large">
+                        <div class="progress-fill gradient" id="fill-main"></div>
+                        <div class="progress-segments">
+                            <span></span><span></span><span></span><span></span><span></span>
+                            <span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Scan Line Effect -->
+    <div class="scan-line"></div>
+
+    <!-- Corner Decorations -->
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-tr"></div>
+    <div class="corner corner-bl"></div>
+    <div class="corner corner-br"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
